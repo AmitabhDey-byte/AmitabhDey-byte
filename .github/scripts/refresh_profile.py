@@ -204,7 +204,7 @@ def replace_section(path, name, content):
 def main():
     days = contribution_window(datetime.now(timezone.utc).date())
     repos = public_repositories()
-    banner = ROOT / "assets/samurai-profile.svg"
+    banner = ROOT / "assets/samurai-calendar.svg"
     readme = ROOT / "README.md"
     activity = "\n".join((contribution_grid(days), activity_summary(days)))
     updates = {banner: replace_section(banner, "activity", activity),

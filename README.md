@@ -1,4 +1,4 @@
-<h1 align="center"><img width="100%" src="./assets/samurai-profile.svg" alt="Amitabh Dey · Full-stack developer. Samurai artwork above a full-year GitHub contribution grid. Activity totals are listed below."></h1>
+<h1 align="center"><img width="100%" src="./assets/samurai-calendar.svg" alt="Amitabh Dey · Full-stack developer. Samurai artwork above a full-year GitHub contribution grid. Activity totals are listed below."></h1>
 
 <p align="center"><a href="https://amitabh-portfolio-ten.vercel.app"><b>Portfolio ↗</b></a>　·　<a href="#github-activity">Activity</a>　·　<a href="#on-the-workbench">Projects</a>　·　<a href="#under-the-hood">Stack</a>　·　<a href="mailto:amitabhdey101@gmail.com">Email</a></p>
 
