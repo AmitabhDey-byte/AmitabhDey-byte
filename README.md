@@ -1,4 +1,4 @@
-<h1 align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/samurai-profile.png"><img width="100%" src="./assets/samurai-profile.svg" alt="Amitabh Dey · Full-stack developer. Samurai artwork above a 12-week contribution skyline. Activity totals are also listed below."></picture></h1>
+<h1 align="center"><img width="100%" src="./assets/samurai-profile.svg" alt="Amitabh Dey · Full-stack developer. Samurai artwork above a full-year GitHub contribution grid. Activity totals are listed below."></h1>
 
 <p align="center"><a href="https://amitabh-portfolio-ten.vercel.app"><b>Portfolio ↗</b></a>　·　<a href="#github-activity">Activity</a>　·　<a href="#on-the-workbench">Projects</a>　·　<a href="#under-the-hood">Stack</a>　·　<a href="mailto:amitabhdey101@gmail.com">Email</a></p>
 
@@ -11,7 +11,7 @@ I’m Amitabh. I write software that learns to do things. Sometimes that means p
 | :---: | :---: | :---: |
 | **46** | **41** | **1** |
 
-**70 contributions** across **14 active days** from 2026-09-15 through 2026-12-07. [Contribution history ↗](https://github.com/AmitabhDey-byte?tab=overview)
+**700 contributions** across **120 active days** from 2025-12-07 through 2026-12-07. [Contribution history ↗](https://github.com/AmitabhDey-byte?tab=overview)
 
 <details>
 <summary><b>Primary languages by original repository</b></summary>
