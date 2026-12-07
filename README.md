@@ -18,14 +18,9 @@ I’m Amitabh. I write software that learns to do things. Sometimes that means p
 
 ## Tech stack
 
-| Area | What I use |
-| --- | --- |
-| Languages & tooling | <kbd>Python</kbd> · <kbd>TypeScript</kbd> · <kbd>JavaScript</kbd> · <kbd>Java</kbd> · <kbd>Git</kbd> |
-| Frontend & design | <kbd>React</kbd> · <kbd>Next.js</kbd> · <kbd>Spline</kbd> |
-| Backend | <kbd>FastAPI</kbd> · <kbd>Node.js</kbd> · <kbd>Express</kbd> |
-| Data | <kbd>PostgreSQL</kbd> · <kbd>Redis</kbd> · <kbd>MongoDB</kbd> · <kbd>Firebase</kbd> · <kbd>Neo4j</kbd> |
-| Language models | <kbd>PyTorch</kbd> · <kbd>Hugging Face</kbd> · <kbd>Jupyter</kbd> |
-| Robotics | <kbd>MuJoCo</kbd> · <kbd>PPO</kbd> |
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=js,react,nodejs,express,mongodb,firebase,java,git,python,pytorch,fastapi,postgresql,spline,redis,nextjs,neo4j" alt="JavaScript, React, Node.js, Express, MongoDB, Firebase, Java, Git, Python, PyTorch, FastAPI, PostgreSQL, Spline, Redis, Next.js, and Neo4j" />
+</p>
 
 ## GitHub activity
 
