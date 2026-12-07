@@ -23,7 +23,7 @@ jobs:
         run: python3 .github/scripts/refresh_profile.py
       - name: Save updated profile
         run: |
-          git add README.md assets/samurai-calendar.svg
+          git add README.md assets/contribution-calendar.svg assets/cyber-snake.svg assets/rd-lab.svg assets/weekly-activity.svg
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

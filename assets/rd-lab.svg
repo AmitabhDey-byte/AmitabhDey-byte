@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 136" width="1200" height="136" role="img">
+  <title>Research lab activity HUD</title>
+  <style>
+    .mono {font-family:Consolas,Menlo,monospace}
+    .serif {font-family:Georgia,"Times New Roman",serif}
+
+    .radar {transform-origin:98px 68px;animation:sweep 5.5s linear infinite}
+    @keyframes sweep {to{transform:rotate(360deg)}}
+    @media(prefers-reduced-motion:reduce){.radar{animation:none}}
+
+  </style>
+  <rect width="1200" height="136" rx="6" fill="#171b1b"/>
+  <g stroke="#638677" fill="none">
+    <circle cx="98" cy="68" r="42"/><circle cx="98" cy="68" r="28"/><circle cx="98" cy="68" r="14"/>
+    <path d="M56 68h84M98 26v84" opacity=".6"/>
+    <path class="radar" d="M98 68L98 26" stroke="#f6a382" stroke-width="2"/>
+    <circle cx="113" cy="47" r="4" fill="#f6a382" stroke="none"/>
+  </g>
+  <path d="M183 24v88m336-88v88m335-88v88" stroke="#3c4b45"/>
+  <g class="mono">
+    <text x="218" y="53" font-size="20" fill="#bdcfc5">Active days · past year</text>
+    <text x="218" y="100" font-size="40" fill="#f6a382">120</text>
+    <text x="555" y="53" font-size="20" fill="#bdcfc5">Peak day · past year</text>
+    <text x="555" y="100" font-size="40" fill="#f6a382">34</text>
+    <text x="890" y="53" font-size="20" fill="#bdcfc5">Contributions · past 7d</text>
+    <text x="890" y="100" font-size="40" fill="#f6a382">5</text>
+  </g>
+</svg>

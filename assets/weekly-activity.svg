@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 128" width="1200" height="128" role="img">
+  <title>Contributions each week for the past 16 weeks</title>
+  <style>
+    .mono {font-family:Consolas,Menlo,monospace}
+    .serif {font-family:Georgia,"Times New Roman",serif}
+
+    .weekly-bar {animation:signal 3s ease-in-out infinite;animation-delay:var(--delay)}
+    @keyframes signal {0%,100%{opacity:1}50%{opacity:.65}}
+    @media(prefers-reduced-motion:reduce){.weekly-bar{animation:none}}
+
+  </style>
+  <rect width="1200" height="128" rx="6" fill="#171b1b"/>
+  <g class="mono" fill="#bdcfc5">
+    <text x="40" y="53" font-size="23">Last 16 weeks</text>
+    <text x="40" y="86" font-size="19">Peak week · 50</text>
+    <path d="M325 109H1160M325 78H1160M325 47H1160" stroke="#42534b" stroke-dasharray="2 5"/>
+    <rect class="weekly-bar" style="--delay:0ms" x="335" y="65" width="26" height="44" rx="2" fill="#8ab69a"><title>2026-08-18 to 2026-08-24: 34 contributions</title></rect>
+    <rect class="weekly-bar" style="--delay:130ms" x="386" y="92" width="26" height="17" rx="2" fill="#8ab69a"><title>2026-08-25 to 2026-08-31: 13 contributions</title></rect>
+    <rect class="weekly-bar" style="--delay:260ms" x="437" y="86" width="26" height="23" rx="2" fill="#8ab69a"><title>2026-09-01 to 2026-09-07: 18 contributions</title></rect>
+    <rect class="weekly-bar" style="--delay:390ms" x="488" y="44" width="26" height="65" rx="2" fill="#f6a382"><title>2026-09-08 to 2026-09-14: 50 contributions</title></rect>
+    <rect class="weekly-bar" style="--delay:520ms" x="539" y="91" width="26" height="18" rx="2" fill="#8ab69a"><title>2026-09-15 to 2026-09-21: 14 contributions</title></rect>
+    <rect class="weekly-bar" style="--delay:650ms" x="590" y="63" width="26" height="46" rx="2" fill="#8ab69a"><title>2026-09-22 to 2026-09-28: 35 contributions</title></rect>
+    <rect class="weekly-bar" style="--delay:780ms" x="641" y="106" width="26" height="3" rx="2" fill="#8ab69a"><title>2026-09-29 to 2026-10-05: 0 contributions</title></rect>
+    <rect class="weekly-bar" style="--delay:910ms" x="692" y="106" width="26" height="3" rx="2" fill="#8ab69a"><title>2026-10-06 to 2026-10-12: 0 contributions</title></rect>
+    <rect class="weekly-bar" style="--delay:1040ms" x="743" y="106" width="26" height="3" rx="2" fill="#8ab69a"><title>2026-10-13 to 2026-10-19: 0 contributions</title></rect>
+    <rect class="weekly-bar" style="--delay:1170ms" x="794" y="103" width="26" height="6" rx="2" fill="#8ab69a"><title>2026-10-20 to 2026-10-26: 5 contributions</title></rect>
+    <rect class="weekly-bar" style="--delay:1300ms" x="845" y="104" width="26" height="5" rx="2" fill="#8ab69a"><title>2026-10-27 to 2026-11-02: 4 contributions</title></rect>
+    <rect class="weekly-bar" style="--delay:1430ms" x="896" y="106" width="26" height="3" rx="2" fill="#8ab69a"><title>2026-11-03 to 2026-11-09: 0 contributions</title></rect>
+    <rect class="weekly-bar" style="--delay:1560ms" x="947" y="96" width="26" height="13" rx="2" fill="#8ab69a"><title>2026-11-10 to 2026-11-16: 10 contributions</title></rect>
+    <rect class="weekly-bar" style="--delay:1690ms" x="998" y="106" width="26" height="3" rx="2" fill="#8ab69a"><title>2026-11-17 to 2026-11-23: 1 contributions</title></rect>
+    <rect class="weekly-bar" style="--delay:1820ms" x="1049" y="106" width="26" height="3" rx="2" fill="#8ab69a"><title>2026-11-24 to 2026-11-30: 0 contributions</title></rect>
+    <rect class="weekly-bar" style="--delay:1950ms" x="1100" y="103" width="26" height="6" rx="2" fill="#8ab69a"><title>2026-12-01 to 2026-12-07: 5 contributions</title></rect>
+  </g>
+</svg>

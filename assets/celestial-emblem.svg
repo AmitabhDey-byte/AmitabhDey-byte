@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="154" viewBox="0 0 320 154" role="img">
+  <title>Celestial emblem</title>
+  <style>
+    .outer {transform-origin:160px 77px;animation:orbit 23s linear infinite}
+    .inner {transform-origin:160px 77px;animation:orbit 14s linear infinite reverse}
+    @keyframes orbit {to{transform:rotate(360deg)}}
+    @media(prefers-reduced-motion:reduce){.outer,.inner{animation:none}}
+  </style>
+  <rect width="320" height="154" rx="6" fill="#171b1b"/>
+  <path d="M24 77h62m148 0h62" stroke="#465d53"/>
+  <circle cx="160" cy="77" r="57" fill="none" stroke="#617e70" stroke-dasharray="2 5"/>
+  <g class="outer" fill="none" stroke="#d68468" stroke-width="1.25">
+    <ellipse cx="160" cy="77" rx="66" ry="19"/>
+    <circle cx="226" cy="77" r="4" fill="#f6a382"/>
+  </g>
+  <g class="inner" fill="none" stroke="#9cbca7">
+    <ellipse cx="160" cy="77" rx="45" ry="57" transform="rotate(-36 160 77)"/>
+    <circle cx="133" cy="31" r="3.3" fill="#b9d1bb"/>
+  </g>
+  <path d="M160 45l19 31-19 33-19-33z" fill="#cb765c" stroke="#f8bd98"/>
+  <path d="M160 45v64l-19-33z" fill="#733d35"/>
+  <path d="M160 45v64l19-33z" fill="#b66350"/>
+  <path d="M141 76l19 9 19-9M160 45v64" fill="none" stroke="#f8bd98"/>
+</svg>

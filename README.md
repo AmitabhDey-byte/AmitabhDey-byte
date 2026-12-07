@@ -1,10 +1,14 @@
-<h1 align="center"><img width="100%" src="./assets/samurai-calendar.svg" alt="Amitabh Dey · Full-stack developer. Samurai artwork above a full-year GitHub contribution grid. Activity totals are listed below."></h1>
+<h1 align="center"><img width="100%" src="./assets/samurai-profile.png" alt="Amitabh Dey · Full-stack development and AI systems, beside ink-wash samurai artwork."></h1>
 
-<p align="center"><a href="https://amitabh-portfolio-ten.vercel.app"><b>Portfolio ↗</b></a>　·　<a href="#github-activity">Activity</a>　·　<a href="#on-the-workbench">Projects</a>　·　<a href="#under-the-hood">Stack</a>　·　<a href="mailto:amitabhdey101@gmail.com">Email</a></p>
+<p align="center"><a href="https://amitabh-portfolio-ten.vercel.app"><b>Portfolio ↗</b></a>　·　<a href="#on-the-workbench">Projects</a>　·　<a href="#github-activity">Activity</a>　·　<a href="#visual-rd-lab">R&amp;D Lab</a>　·　<a href="mailto:amitabhdey101@gmail.com">Email</a></p>
 
 I’m Amitabh. I write software that learns to do things. Sometimes that means predicting the next token. Sometimes it means getting a four-legged robot to take the next step.
 
 ## GitHub activity
+
+### Contribution calendar
+
+![GitHub contribution calendar for the past year, with one square for each day.](./assets/contribution-calendar.svg)
 
 <!-- stats:start -->
 | Public repos | Original repos | Stars on originals |
@@ -27,6 +31,22 @@ I’m Amitabh. I write software that learns to do things. Sometimes that means p
 
 </details>
 <!-- stats:end -->
+
+### Cyber Snake
+
+<p align="center"><img width="744" src="./assets/cyber-snake.svg" alt="An animated snake traverses the last 28 weeks of GitHub activity."></p>
+
+## Visual R&D Lab
+
+![Activity HUD showing active days and the highest single-day contribution count over the past year, plus total contributions in the last seven days.](./assets/rd-lab.svg)
+
+### Weekly activity visualizer
+
+![Equalizer-style chart of GitHub contribution totals over the past 16 weeks.](./assets/weekly-activity.svg)
+
+### Celestial emblem
+
+<p align="center"><img width="320" src="./assets/celestial-emblem.svg" alt="Vermilion and sage orbital rings rotate around a faceted crystal."></p>
 
 ## On the workbench
 

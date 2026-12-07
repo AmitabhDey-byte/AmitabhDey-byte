@@ -75,98 +75,135 @@ def contribution_window(end):
     return [(day, calendar.labels[calendar.cells[day]]) for day in dates]
 
 
+SHADES = ("#2b3934", "#4d7965", "#8ab69a", "#e6b88e", "#ff825e")
+
+
+def svg_document(title, width, height, content, animation=""):
+    return "\n".join([
+        f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
+        f'viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img">',
+        f'  <title>{title}</title>',
+        '  <style>',
+        '    .mono {font-family:Consolas,Menlo,monospace}',
+        '    .serif {font-family:Georgia,"Times New Roman",serif}',
+        animation,
+        '  </style>',
+        f'  <rect width="{width}" height="{height}" rx="6" fill="#171b1b"/>',
+        *content,
+        '</svg>',
+    ]) + "\n"
+
+
+def day_cells(days, x, y, column_step, row_step, offset=0):
+    for index, (day, count) in enumerate(days):
+        week, weekday = divmod(index + offset, 7)
+        color = SHADES[bisect_right((1, 3, 6, 10), count)]
+        unit = "contribution" if count == 1 else "contributions"
+        yield (f'  <rect class="day" x="{x + week * column_step}" y="{y + weekday * row_step}" '
+               f'width="{column_step - 4}" height="{row_step - 5}" rx="2" fill="{color}">'
+               f'<title>{day}: {count} {unit}</title></rect>')
+
+
 def contribution_grid(days):
-    bands = [
-        ("0", "#2b3934"),
-        ("1–2", "#4d7965"),
-        ("3–5", "#8ab69a"),
-        ("6–9", "#e6b88e"),
-        ("10+", "#ff825e"),
-    ]
-    start_date = days[0][0]
-    end_date = days[-1][0]
+    start_date, end_date = days[0][0], days[-1][0]
     sunday_offset = (start_date.weekday() + 1) % 7
-    total = sum(count for _, count in days)
+    parts = ['  <g class="mono" fill="#bdcfc5">']
+    for weekday, label in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
+        parts.append(f'    <text x="39" y="{66 + weekday * 22}" font-size="19">{label}</text>')
+    for index, (day, _) in enumerate(days):
+        if day.day == 1 or (index == 0 and day.day <= 15):
+            x = min(104 + (sunday_offset + index) // 7 * 20, 1118)
+            parts.append(f'    <text x="{x}" y="42" font-size="20">{day:%b}</text>')
+    parts.extend(day_cells(days, 104, 52, 20, 22, sunday_offset))
+    parts.extend([
+        '    <path d="M40 215H1160" stroke="#3c4b45"/>',
+        f'    <text x="40" y="245" font-size="19">{start_date:%b %d, %Y} – {end_date:%b %d, %Y}</text>',
+        '    <text x="645" y="245" font-size="19">Contributions per day</text>',
+    ])
+    for index, (label, color) in enumerate(zip(("0", "1–2", "3–5", "6–9", "10+"), SHADES)):
+        x = 904 + index * 57
+        parts.append(f'    <rect x="{x}" y="232" width="13" height="14" rx="2" fill="{color}"/>')
+        parts.append(f'    <text x="{x + 18}" y="245" font-size="16">{label}</text>')
+    parts.append('  </g>')
+    return svg_document("GitHub contribution calendar", 1200, 268, parts)
+
+
+def cyber_snake(days):
+    parts = list(day_cells(days[-196:], 24, 18, 25, 20))
+    parts.extend([
+        '  <path id="snake-route" class="snake" d="M34 46H134V86H234V126H334V66H434V106H534V46H634V86H709" '
+        'pathLength="100" stroke-dasharray="5 95" stroke="#ffe0bd" stroke-width="6" '
+        'stroke-linejoin="round" stroke-linecap="round" fill="none" pointer-events="none"/>',
+        '  <g class="snake-head" pointer-events="none">',
+        '    <rect x="-6" y="-5" width="14" height="10" rx="4" fill="#ffc48f"/>',
+        '    <path d="M3-2h2m-2 4h2" stroke="#42271e" stroke-width="1.5"/>',
+        '    <animateMotion dur="13s" rotate="auto" repeatCount="indefinite">'
+        '<mpath xlink:href="#snake-route"/></animateMotion>',
+        '  </g>',
+    ])
+    return svg_document("Cyber Snake on the past 28 weeks of contributions", 744, 173, parts, """
+    .snake {animation:crawl 13s linear infinite}
+    @keyframes crawl {from{stroke-dashoffset:5}to{stroke-dashoffset:-95}}
+    @media(prefers-reduced-motion:reduce){.snake,.snake-head{display:none}}
+""")
+
+
+def lab_hud(days):
+    active_days = sum(count > 0 for _, count in days)
+    busiest_day = max(count for _, count in days)
+    recent = sum(count for _, count in days[-7:])
+    parts = [
+        '  <g stroke="#638677" fill="none">',
+        '    <circle cx="98" cy="68" r="42"/><circle cx="98" cy="68" r="28"/><circle cx="98" cy="68" r="14"/>',
+        '    <path d="M56 68h84M98 26v84" opacity=".6"/>',
+        '    <path class="radar" d="M98 68L98 26" stroke="#f6a382" stroke-width="2"/>',
+        '    <circle cx="113" cy="47" r="4" fill="#f6a382" stroke="none"/>',
+        '  </g>',
+        '  <path d="M183 24v88m336-88v88m335-88v88" stroke="#3c4b45"/>',
+        '  <g class="mono">',
+    ]
+    for x, label, value in (
+        (218, "Active days · past year", active_days),
+        (555, "Peak day · past year", busiest_day),
+        (890, "Contributions · past 7d", recent),
+    ):
+        parts.append(f'    <text x="{x}" y="53" font-size="20" fill="#bdcfc5">{label}</text>')
+        parts.append(f'    <text x="{x}" y="100" font-size="40" fill="#f6a382">{value}</text>')
+    parts.append('  </g>')
+    return svg_document("Research lab activity HUD", 1200, 136, parts, """
+    .radar {transform-origin:98px 68px;animation:sweep 5.5s linear infinite}
+    @keyframes sweep {to{transform:rotate(360deg)}}
+    @media(prefers-reduced-motion:reduce){.radar{animation:none}}
+""")
+
+
+def weekly_activity(days):
+    recent_days = days[-112:]
+    weeks = [recent_days[index:index + 7] for index in range(0, 112, 7)]
+    totals = [sum(count for _, count in week) for week in weeks]
+    peak = max(totals)
     parts = [
         '  <g class="mono" fill="#bdcfc5">',
-        '    <text x="40" y="409" class="serif" font-size="43" fill="#efece4">Contribution grid</text>',
-        f'    <text x="1158" y="404" text-anchor="end" font-size="26" fill="#efece4">'
-        f'<tspan fill="#f6a382" font-weight="bold">{total:,}</tspan> contributions in the last year</text>',
+        '    <text x="40" y="53" font-size="23">Last 16 weeks</text>',
+        f'    <text x="40" y="86" font-size="19">Peak week · {peak}</text>',
+        '    <path d="M325 109H1160M325 78H1160M325 47H1160" stroke="#42534b" stroke-dasharray="2 5"/>',
     ]
-    for weekday, label in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
-        parts.append(f'    <text x="39" y="{474 + weekday * 22}" font-size="19">{label}</text>')
-
-    for index, (day, count) in enumerate(days):
-        week, weekday = divmod(sunday_offset + index, 7)
-        x = 104 + week * 20
-        y = 460 + weekday * 22
-        if day.day == 1 or (index == 0 and day.day <= 15):
-            month_x = min(x, 1118)
-            parts.append(f'    <text x="{month_x}" y="448" font-size="20">{day:%b}</text>')
-        color = bands[bisect_right((1, 3, 6, 10), count)][1]
+    for index, (total, week) in enumerate(zip(totals, weeks)):
+        x = 335 + index * 51
+        height = max(3, round(65 * total / max(1, peak)))
+        color = "#f6a382" if total and total == peak else "#8ab69a"
+        start, end = week[0][0], week[-1][0]
         parts.append(
-            f'    <rect class="day" x="{x}" y="{y}" width="16" height="17" rx="2" '
-            f'fill="{color}"><title>{day}: {count} {"contribution" if count == 1 else "contributions"}'
-            '</title></rect>'
-        )
-
-    parts.extend([
-        '    <path id="snake-route" class="snake" d="M112 491H252V535H412V579H572V513H752V557H932V513H1132" '
-        'pathLength="100" stroke-dasharray="4 96" stroke="#ffe0bd" stroke-width="5" '
-        'stroke-linejoin="round" stroke-linecap="round" fill="none" pointer-events="none" aria-hidden="true"/>',
-        '    <g class="snake-head" pointer-events="none" aria-hidden="true">',
-        '      <rect x="-5" y="-5" width="13" height="10" rx="4" fill="#ffc48f"/>',
-        '      <path d="M3-2h2m-2 4h2" stroke="#42271e" stroke-width="1.5"/>',
-        '      <animateMotion dur="16s" rotate="auto" repeatCount="indefinite">'
-        '<mpath xlink:href="#snake-route"/></animateMotion>',
-        '    </g>',
-        '    <path d="M40 625H1160" stroke="#3c4b45"/>',
-        f'    <text x="40" y="655" font-size="19">{start_date:%b %d, %Y} – {end_date:%b %d, %Y}</text>',
-        '    <text x="645" y="655" font-size="19">Contributions per day</text>',
-    ])
-    for index, (label, color) in enumerate(bands):
-        x = 904 + index * 57
-        parts.append(f'    <rect x="{x}" y="642" width="13" height="14" rx="2" fill="{color}"/>')
-        parts.append(f'    <text x="{x + 18}" y="655" font-size="16">{label}</text>')
-    parts.append("  </g>")
-    return "\n".join(parts)
-
-
-def activity_summary(days):
-    recent_days = days[-112:]
-    totals = [sum(count for _, count in recent_days[index:index + 7])
-              for index in range(0, 112, 7)]
-    busiest_week = max(1, max(totals))
-    active_days = sum(count > 0 for _, count in days)
-    _, peak = max(days, key=lambda entry: entry[1])
-    parts = [
-        '  <g class="mono">',
-        '    <rect x="40" y="685" width="710" height="134" rx="5" fill="#1e2a26" stroke="#3c4d45"/>',
-        '    <text x="61" y="733" class="serif" font-size="30" fill="#efece4">Weekly activity</text>',
-        '    <text x="63" y="766" font-size="19" fill="#bdcfc5">Last 16 weeks</text>',
-        '    <path d="M306 799H724M306 766H724M306 733H724" stroke="#42534b" stroke-dasharray="2 5"/>',
-        '    <rect x="766" y="685" width="394" height="134" rx="5" fill="#1e2a26" stroke="#3c4d45"/>',
-        '    <path d="M961 710v83" stroke="#42534b"/>',
-        '    <text x="789" y="726" font-size="20" fill="#bdcfc5">Active days</text>',
-        f'    <text x="789" y="777" font-size="42" fill="#efece4">{active_days}</text>',
-        '    <text x="985" y="726" font-size="20" fill="#bdcfc5">Peak day</text>',
-        f'    <text x="985" y="777" font-size="42" fill="#f6a382">{peak}</text>',
-        '    <text x="987" y="801" font-size="16" fill="#bdcfc5">contributions</text>',
-    ]
-    for index, total in enumerate(totals):
-        x = 310 + index * 26
-        height = max(3, round(65 * total / busiest_week))
-        color = "#f6a382" if total == busiest_week else "#8ab69a"
-        start = recent_days[index * 7][0]
-        end = recent_days[index * 7 + 6][0]
-        parts.append(
-            f'    <rect class="weekly-bar" style="--delay:{index * 44}ms" x="{x}" y="{798 - height}" '
-            f'width="16" height="{height}" rx="2" fill="{color}">'
+            f'    <rect class="weekly-bar" style="--delay:{index * 130}ms" x="{x}" y="{109 - height}" '
+            f'width="26" height="{height}" rx="2" fill="{color}">'
             f'<title>{start} to {end}: {total} contributions</title></rect>'
         )
-    parts.append("  </g>")
-    return "\n".join(parts)
-
+    parts.append('  </g>')
+    return svg_document("Contributions each week for the past 16 weeks", 1200, 128, parts, """
+    .weekly-bar {animation:signal 3s ease-in-out infinite;animation-delay:var(--delay)}
+    @keyframes signal {0%,100%{opacity:1}50%{opacity:.65}}
+    @media(prefers-reduced-motion:reduce){.weekly-bar{animation:none}}
+""")
 
 def stats(repos, days):
     originals = [repo for repo in repos if not repo["fork"]]
@@ -204,11 +241,14 @@ def replace_section(path, name, content):
 def main():
     days = contribution_window(datetime.now(timezone.utc).date())
     repos = public_repositories()
-    banner = ROOT / "assets/samurai-calendar.svg"
     readme = ROOT / "README.md"
-    activity = "\n".join((contribution_grid(days), activity_summary(days)))
-    updates = {banner: replace_section(banner, "activity", activity),
-               readme: replace_section(readme, "stats", stats(repos, days))}
+    updates = {
+        readme: replace_section(readme, "stats", stats(repos, days)),
+        ROOT / "assets/contribution-calendar.svg": contribution_grid(days),
+        ROOT / "assets/cyber-snake.svg": cyber_snake(days),
+        ROOT / "assets/rd-lab.svg": lab_hud(days),
+        ROOT / "assets/weekly-activity.svg": weekly_activity(days),
+    }
     for path, content in updates.items():
         path.write_text(content, encoding="utf-8", newline="\n")
 
