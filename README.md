@@ -33,7 +33,7 @@ I’m Amitabh. I write software that learns to do things. Sometimes that means p
 | :---: | :---: | :---: |
 | **46** | **41** | **1** |
 
-**703 contributions** across **120 active days** from 2025-12-07 through 2026-12-07. [Contribution history ↗](https://github.com/AmitabhDey-byte?tab=overview)
+**726 contributions** across **120 active days** from 2025-12-07 through 2026-12-08. [Contribution history ↗](https://github.com/AmitabhDey-byte?tab=overview)
 
 <details>
 <summary><b>Primary languages by original repository</b></summary>
@@ -43,8 +43,8 @@ I’m Amitabh. I write software that learns to do things. Sometimes that means p
 | Python | 10 |
 | Jupyter Notebook | 9 |
 | TypeScript | 9 |
-| JavaScript | 6 |
-| HTML | 3 |
+| JavaScript | 7 |
+| HTML | 2 |
 | Rust | 1 |
 
 </details>
