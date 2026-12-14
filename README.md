@@ -33,7 +33,7 @@ I’m Amitabh. I write software that learns to do things. Sometimes that means p
 | :---: | :---: | :---: |
 | **47** | **42** | **1** |
 
-**744 contributions** across **118 active days** from 2025-12-14 through 2026-12-13. [Contribution history ↗](https://github.com/AmitabhDey-byte?tab=overview)
+**744 contributions** across **118 active days** from 2025-12-14 through 2026-12-14. [Contribution history ↗](https://github.com/AmitabhDey-byte?tab=overview)
 
 <details>
 <summary><b>Primary languages by original repository</b></summary>
