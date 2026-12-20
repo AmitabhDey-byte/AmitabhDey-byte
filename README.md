@@ -31,20 +31,20 @@ I’m Amitabh. I write software that learns to do things. Sometimes that means p
 <!-- stats:start -->
 | Public repos | Original repos | Stars on originals |
 | :---: | :---: | :---: |
-| **47** | **42** | **1** |
+| **49** | **44** | **1** |
 
-**744 contributions** across **118 active days** from 2025-12-14 through 2026-12-15. [Contribution history ↗](https://github.com/AmitabhDey-byte?tab=overview)
+**759 contributions** across **115 active days** from 2025-12-21 through 2026-12-20. [Contribution history ↗](https://github.com/AmitabhDey-byte?tab=overview)
 
 <details>
 <summary><b>Primary languages by original repository</b></summary>
 
 | Language | Repositories |
 | --- | ---: |
-| Python | 11 |
+| Python | 12 |
 | Jupyter Notebook | 9 |
 | TypeScript | 9 |
 | JavaScript | 7 |
-| HTML | 2 |
+| HTML | 3 |
 | Rust | 1 |
 
 </details>

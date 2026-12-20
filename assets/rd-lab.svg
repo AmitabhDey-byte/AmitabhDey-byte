@@ -19,10 +19,10 @@
   <path d="M183 24v88m336-88v88m335-88v88" stroke="#3c4b45"/>
   <g class="mono">
     <text x="218" y="53" font-size="20" fill="#bdcfc5">Active days · past year</text>
-    <text x="218" y="100" font-size="40" fill="#f6a382">118</text>
+    <text x="218" y="100" font-size="40" fill="#f6a382">115</text>
     <text x="555" y="53" font-size="20" fill="#bdcfc5">Peak day · past year</text>
     <text x="555" y="100" font-size="40" fill="#f6a382">34</text>
     <text x="890" y="53" font-size="20" fill="#bdcfc5">Contributions · past 7d</text>
-    <text x="890" y="100" font-size="40" fill="#f6a382">38</text>
+    <text x="890" y="100" font-size="40" fill="#f6a382">28</text>
   </g>
 </svg>
