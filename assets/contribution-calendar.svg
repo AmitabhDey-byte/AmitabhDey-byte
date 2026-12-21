@@ -386,9 +386,10 @@
   <rect class="day" x="1124" y="140" width="16" height="17" rx="2" fill="#2b3934"><title>2026-12-17: 0 contributions</title></rect>
   <rect class="day" x="1124" y="162" width="16" height="17" rx="2" fill="#2b3934"><title>2026-12-18: 0 contributions</title></rect>
   <rect class="day" x="1124" y="184" width="16" height="17" rx="2" fill="#ff825e"><title>2026-12-19: 11 contributions</title></rect>
-  <rect class="day" x="1144" y="52" width="16" height="17" rx="2" fill="#ff825e"><title>2026-12-20: 17 contributions</title></rect>
+  <rect class="day" x="1144" y="52" width="16" height="17" rx="2" fill="#ff825e"><title>2026-12-20: 26 contributions</title></rect>
+  <rect class="day" x="1144" y="74" width="16" height="17" rx="2" fill="#4d7965"><title>2026-12-21: 1 contribution</title></rect>
     <path d="M40 215H1160" stroke="#3c4b45"/>
-    <text x="40" y="245" font-size="19">Dec 21, 2025 – Dec 20, 2026</text>
+    <text x="40" y="245" font-size="19">Dec 21, 2025 – Dec 21, 2026</text>
     <text x="645" y="245" font-size="19">Contributions per day</text>
     <rect x="904" y="232" width="13" height="14" rx="2" fill="#2b3934"/>
     <text x="922" y="245" font-size="16">0</text>
